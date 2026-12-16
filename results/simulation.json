@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Grande amplitude",
+    "initial": [
+      145,
+      165
+    ],
+    "crossing": 2.95,
+    "fine_crossing": 2.95,
+    "energy_drift": 4.471047505881114e-08,
+    "max_tip_step_check": 0.010157140661365749
+  },
+  {
+    "label": "Petite amplitude",
+    "initial": [
+      8,
+      12
+    ],
+    "crossing": null,
+    "fine_crossing": null,
+    "energy_drift": 5.2200520971602794e-12,
+    "max_tip_step_check": 4.533101975387477e-12
+  }
+]

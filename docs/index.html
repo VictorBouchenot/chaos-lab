@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaos Lab · Le double pendule</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script><script src="viewer.js" defer></script>
+</head>
+<body><main>
+<header><div class="eyebrow">CHAOS LAB / MÉCANIQUE NON LINÉAIRE</div><h1>Le double pendule</h1><p>Deux bras, un écart minuscule au départ. Observe quand les trajectoires se séparent, puis compare le modèle à de vraies mesures.</p></header>
+<section class="panel" aria-labelledby="viewer-title">
+<h2 id="viewer-title">Explorer les trajectoires</h2>
+<div class="mode" aria-label="Expérience"><button type="button" id="sim" aria-pressed="true">Simulation</button><button type="button" id="real" aria-pressed="false">Mesures IBM</button></div>
+<div class="row setup"><label for="scene">Scène</label><select id="scene"></select></div>
+<p id="annotation" class="annotation"></p>
+<div class="row controls"><button id="play" type="button" aria-label="Lecture">Lecture</button><label class="sr" for="seek">Temps</label><input id="seek" type="range" min="0" max="1" value="0" step="1"><output id="time" for="seek">0,00 s</output></div>
+<div class="visual">
+<div class="motion"><svg id="pendulum" role="img" aria-label="Position des deux doubles pendules" viewBox="-190 -188 380 376">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e9e8e5" stroke-width="1"/></pattern></defs><rect x="-190" y="-188" width="380" height="376" fill="url(#grid)"/><path d="M0 -185V185M-185 0H185" stroke="#d8d7d3" stroke-width="1"/><g id="pA" class="track a"></g><g id="pB" class="track b"></g><circle r="5" fill="#251f21"/></svg></div>
+<div class="readout"><div class="legend"><span id="legend-a">Départ A</span><span id="legend-b">Départ B (+0,1°)</span></div>
+<div class="metric"><span>Écart entre les pointes</span><strong id="distance"></strong><small>de la longueur totale</small></div>
+<svg id="chart" viewBox="0 0 300 150" role="img" aria-label="Écart entre les pointes au fil du temps"></svg></div>
+</div>
+</section>
+<section class="panel result"><h2>Ce que prédit le modèle</h2><p><strong>11,3°</strong> d’erreur moyenne à 0,10 s, contre <strong>17,3°</strong> en gardant la vitesse constante. À 0,50 s, le modèle physique ne bat plus le repère qui fige les angles (82,3° contre 81,0°).</p><p class="note">Moyenne sur les deux bras, puis sur six enregistrements non utilisés pour l’ajustement. Les deux expériences ci-dessus posent des questions différentes : la sensibilité numérique à l’état initial et l’erreur du modèle sur des mesures.</p></section>
+<footer>Mesures : Asseman, Kornuta et Ozcan, <a href="https://openreview.net/references/pdf?id=BJNd4pa07">Learning beyond simulated physics</a>. Les extraits sont sous licence <a href="LICENSE-IBM.pdf">CDLA-Sharing 1.0</a> : marqueurs sous-échantillonnés et convertis en angles absolus.</footer>
+</main></body></html>
